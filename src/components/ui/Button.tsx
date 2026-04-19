@@ -8,7 +8,8 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant = "primary", size = "default", ...props }, ref) => {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  ({ className, variant = "primary", size = "default", asChild: _asChild, ...props }, ref) => {
     
     const variants = {
       primary: "bg-accent/90 text-white shadow-[0_0_20px_rgba(99,102,241,0.3)] hover:bg-accent hover:shadow-[0_0_30px_rgba(99,102,241,0.5)] font-medium border border-white/10",

@@ -3,6 +3,7 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 import { motion, useMotionTemplate, useMotionValue } from "framer-motion";
+import { useInteractionSounds } from "@/lib/useAudio";
 
 interface SkillCardProps {
   name: string;
@@ -14,6 +15,7 @@ interface SkillCardProps {
 export function SkillCard({ name, icon, className }: SkillCardProps) {
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
+  const { playTick } = useInteractionSounds();
 
   function handleMouseMove({ currentTarget, clientX, clientY }: React.MouseEvent) {
     const { left, top } = currentTarget.getBoundingClientRect();
@@ -24,6 +26,7 @@ export function SkillCard({ name, icon, className }: SkillCardProps) {
   return (
     <div
       onMouseMove={handleMouseMove}
+      onMouseEnter={() => playTick()}
       className={cn(
         "group relative flex flex-col justify-center items-center gap-3 p-6 rounded-2xl bg-surface-elevated/40 border border-white/5 overflow-hidden transition-all duration-500 hover:shadow-2xl hover:shadow-accent/5",
         className

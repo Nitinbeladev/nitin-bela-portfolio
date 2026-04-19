@@ -5,6 +5,8 @@ import { Footer } from "@/components/layout/Footer";
 import { CustomCursor } from "@/components/ui/CustomCursor";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import { GlobalBackground } from "@/components/ui/GlobalBackground";
+import { CommandMenu } from "@/components/ui/CommandMenu";
+import { ThemeProvider } from "@/lib/theme";
 import "./globals.css";
 
 const inter = Inter({
@@ -50,20 +52,32 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${clash.variable} scroll-smooth`}>
+    <html lang="en" className={`${inter.variable} ${clash.variable} scroll-smooth`} suppressHydrationWarning>
+      {/* Blocking script: sets data-theme BEFORE first paint to avoid flash */}
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('portfolio-theme');document.documentElement.setAttribute('data-theme',t||'dark');}catch(e){}})();`,
+          }}
+        />
+      </head>
       <body className="antialiased overflow-x-hidden min-h-screen flex flex-col relative">
-        <GlobalBackground />
-        <CustomCursor />
-        <ScrollProgress />
-        <Header />
-        {/* Added left padding/margin on md+ so text doesn't hit the scroll bar */}
-        <div className="md:ml-1.5 flex-1 flex flex-col">
-          <main className="flex-1 w-full pt-[100px]">
-            {children}
-          </main>
-          <Footer />
-        </div>
+        <ThemeProvider>
+          <GlobalBackground />
+          <CommandMenu />
+          <CustomCursor />
+          <ScrollProgress />
+          <Header />
+          {/* Added left padding/margin on md+ so text doesn't hit the scroll bar */}
+          <div className="md:ml-1.5 flex-1 flex flex-col">
+            <main className="flex-1 w-full pt-[100px]">
+              {children}
+            </main>
+            <Footer />
+          </div>
+        </ThemeProvider>
       </body>
     </html>
   );
 }
+

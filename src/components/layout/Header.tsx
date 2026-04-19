@@ -4,6 +4,8 @@ import * as React from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/Button";
+import { Magnetic } from "@/components/ui/Magnetic";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { useActiveSection, useReducedMotion } from "@/lib/hooks";
 import { Menu, X, Command } from "lucide-react"; 
 
@@ -49,44 +51,59 @@ export function Header() {
       >
         <div className="max-w-[1280px] mx-auto px-6 md:px-8 lg:px-12 flex items-center justify-between">
           
-          <a href="#home" className="flex items-center gap-2 group outline-none">
-            <div className="w-8 h-8 rounded-lg bg-accent/10 flex items-center justify-center border border-accent/20 group-hover:bg-accent/20 transition-all shadow-[0_0_15px_rgba(99,102,241,0.2)]">
-              <Command className="w-4 h-4 text-accent" />
-            </div>
-            <span className="font-clash font-semibold text-xl tracking-tight text-text-primary group-hover:text-white transition-colors">
-              Nitin Bela
-            </span>
-          </a>
+          <Magnetic strength={0.15}>
+            <a href="#home" className="flex items-center gap-2 group outline-none">
+              <div className="w-8 h-8 rounded-lg bg-accent/10 flex items-center justify-center border border-accent/20 group-hover:bg-accent/20 transition-all shadow-[0_0_15px_rgba(99,102,241,0.2)]">
+                <Command className="w-4 h-4 text-accent" />
+              </div>
+              <span className="font-clash font-semibold text-xl tracking-tight text-text-primary group-hover:text-white transition-colors">
+                Nitin Bela
+              </span>
+            </a>
+          </Magnetic>
 
           <nav className="hidden md:flex items-center gap-1 p-1.5 rounded-full bg-surface-elevated/50 border border-white/5 backdrop-blur-md">
             {navLinks.map((link) => {
               const isActive = activeSection === link.href.replace('#', '');
               return (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  className={cn(
-                    "relative px-4 py-1.5 text-sm font-medium rounded-full transition-colors outline-none",
-                    isActive ? "text-white" : "text-text-secondary hover:text-white"
-                  )}
-                >
-                  {isActive && (
-                    <motion.div
-                      layoutId="headerActiveBg"
-                      className="absolute inset-0 bg-white/10 rounded-full border border-white/5"
-                      transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                    />
-                  )}
-                  <span className="relative z-10">{link.name}</span>
-                </a>
+                <Magnetic key={link.name} strength={0.2}>
+                  <a
+                    href={link.href}
+                    className={cn(
+                      "relative px-4 py-1.5 text-sm font-medium rounded-full transition-colors outline-none inline-block",
+                      isActive ? "text-white" : "text-text-secondary hover:text-white"
+                    )}
+                  >
+                    {isActive && (
+                      <motion.div
+                        layoutId="headerActiveBg"
+                        className="absolute inset-0 bg-white/10 rounded-full border border-white/5"
+                        transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                      />
+                    )}
+                    <span className="relative z-10">{link.name}</span>
+                  </a>
+                </Magnetic>
               );
             })}
           </nav>
 
-          <div className="hidden md:flex items-center gap-4">
-            <Button size="sm" className="rounded-full px-6 shadow-lg shadow-accent/20 hover:shadow-accent/40" asChild>
-               <a href="#contact">Hire Me</a>
-            </Button>
+          <div className="hidden md:flex items-center gap-3">
+            {/* CMD+K hint */}
+            <button
+              onClick={() => document.dispatchEvent(new KeyboardEvent("keydown", { key: "k", ctrlKey: true, bubbles: true }))}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border-default bg-surface-elevated/40 text-text-muted text-xs font-medium hover:border-accent/30 hover:text-accent transition-all"
+              title="Open Command Menu"
+            >
+              <Command className="w-3 h-3" />
+              <span>K</span>
+            </button>
+            <ThemeToggle />
+            <Magnetic strength={0.3}>
+              <Button size="sm" className="rounded-full px-6 shadow-lg shadow-accent/20 hover:shadow-accent/40" asChild>
+                 <a href="#contact">Hire Me</a>
+              </Button>
+            </Magnetic>
           </div>
 
           <div className="flex items-center gap-4 md:hidden">

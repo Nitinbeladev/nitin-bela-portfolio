@@ -5,6 +5,8 @@ import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion
 import gsap from "gsap";
 import { Button } from "@/components/ui/Button";
 import { GlassCard } from "@/components/ui/GlassCard";
+import { Magnetic } from "@/components/ui/Magnetic";
+import { HeroCanvas } from "@/components/ui/HeroCanvas";
 
 const TECH_BADGES = [
   { name: "React", delay: 0 },
@@ -112,12 +114,16 @@ export function Hero() {
             </p>
 
             <div className="flex flex-wrap items-center gap-4 mb-16">
-              <Button size="lg" asChild>
-                 <a href="#projects">View Projects</a>
-              </Button>
-              <Button size="lg" variant="outline" asChild>
-                 <a href="#contact">Get in Touch</a>
-              </Button>
+              <Magnetic strength={0.3}>
+                <Button size="lg" asChild>
+                   <a href="#projects">View Projects</a>
+                </Button>
+              </Magnetic>
+              <Magnetic strength={0.3}>
+                <Button size="lg" variant="outline" asChild>
+                   <a href="#contact">Get in Touch</a>
+                </Button>
+              </Magnetic>
             </div>
 
             {/* Tech Badges */}
@@ -161,16 +167,12 @@ export function Hero() {
             
             {/* Noise overlay */}
             <div 
-              className="absolute inset-0 opacity-[0.05] z-20 pointer-events-none mix-blend-overlay" 
+              className="absolute inset-0 opacity-[0.05] z-30 pointer-events-none mix-blend-overlay" 
               style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")` }}
             />
             
-            {/* Content: Initials placeholder */}
-            <span className="font-clash font-medium text-9xl text-white/5 z-30 tracking-tighter select-none">
-              NB
-            </span>
-            
-            {/* Replace with: <Image src="/nitin-bela.jpg" alt="Nitin Bela" fill className="object-cover z-30" /> */}
+            {/* Interactive 3D Canvas */}
+            <HeroCanvas />
           </div>
         </motion.div>
       </motion.div>
