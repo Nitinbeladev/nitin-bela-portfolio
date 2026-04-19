@@ -21,8 +21,8 @@ export function Contact() {
     const data = new FormData(form);
     
     try {
-      /* Replace with your Formspree endpoint: https://formspree.io/f/YOUR_ID */
-      const response = await fetch("https://formspree.io/f/placeholder", {
+      /* Uses environment variable for security: NEXT_PUBLIC_FORMSPREE_URL */
+      const response = await fetch(process.env.NEXT_PUBLIC_FORMSPREE_URL || "", {
         method: "POST",
         body: data,
         headers: {
@@ -143,7 +143,7 @@ export function Contact() {
                     id="name" 
                     name="name" 
                     required 
-                    className="w-full bg-[#111] border border-border-default rounded-md px-4 py-3 text-text-primary focus:outline-none focus:border-accent transition-colors"
+                    className="w-full bg-surface-elevated border border-border-default rounded-md px-4 py-3 text-text-primary focus:outline-none focus:border-accent transition-colors"
                   />
                 </div>
 
@@ -154,7 +154,7 @@ export function Contact() {
                     id="email" 
                     name="email" 
                     required 
-                    className="w-full bg-[#111] border border-border-default rounded-md px-4 py-3 text-text-primary focus:outline-none focus:border-accent transition-colors"
+                    className="w-full bg-surface-elevated border border-border-default rounded-md px-4 py-3 text-text-primary focus:outline-none focus:border-accent transition-colors"
                   />
                 </div>
 
@@ -165,7 +165,7 @@ export function Contact() {
                       id="subject" 
                       name="subject" 
                       required 
-                      className="w-full bg-[#111] border border-border-default rounded-md px-4 py-3 text-text-primary appearance-none focus:outline-none focus:border-accent transition-colors"
+                      className="w-full bg-surface-elevated border border-border-default rounded-md px-4 py-3 text-text-primary appearance-none focus:outline-none focus:border-accent transition-colors"
                     >
                       <option value="Project Inquiry">Project Inquiry</option>
                       <option value="Consulting">Consulting</option>
@@ -187,7 +187,7 @@ export function Contact() {
                     name="message" 
                     rows={4} 
                     required 
-                    className="w-full bg-[#111] border border-border-default rounded-md px-4 py-3 text-text-primary focus:outline-none focus:border-accent transition-colors resize-y"
+                    className="w-full bg-surface-elevated border border-border-default rounded-md px-4 py-3 text-text-primary focus:outline-none focus:border-accent transition-colors resize-y"
                   ></textarea>
                 </div>
 

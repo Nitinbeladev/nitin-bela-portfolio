@@ -4,7 +4,6 @@ import { useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Float, MeshDistortMaterial, Sphere, Stars } from "@react-three/drei";
 import * as THREE from "three";
-import { useReducedMotion } from "@/lib/hooks";
 
 function ComplexGeometry() {
   const groupRef = useRef<THREE.Group>(null);
@@ -64,11 +63,6 @@ function Scene() {
 }
 
 export function HeroCanvas() {
-  const shouldReduceMotion = useReducedMotion();
-
-  // We explicitly return null if animations are globally disabled by the user's OS
-  if (shouldReduceMotion) return null;
-
   return (
     <div className="absolute inset-0 w-full h-full cursor-grab active:cursor-grabbing z-20">
       <Canvas 

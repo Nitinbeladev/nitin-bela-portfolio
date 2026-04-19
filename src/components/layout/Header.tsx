@@ -56,7 +56,7 @@ export function Header() {
               <div className="w-8 h-8 rounded-lg bg-accent/10 flex items-center justify-center border border-accent/20 group-hover:bg-accent/20 transition-all shadow-[0_0_15px_rgba(99,102,241,0.2)]">
                 <Command className="w-4 h-4 text-accent" />
               </div>
-              <span className="font-clash font-semibold text-xl tracking-tight text-text-primary group-hover:text-white transition-colors">
+              <span className="font-clash font-semibold text-xl tracking-tight text-text-primary transition-colors">
                 Nitin Bela
               </span>
             </a>
@@ -71,7 +71,7 @@ export function Header() {
                     href={link.href}
                     className={cn(
                       "relative px-4 py-1.5 text-sm font-medium rounded-full transition-colors outline-none inline-block",
-                      isActive ? "text-white" : "text-text-secondary hover:text-white"
+                      isActive ? "text-text-primary" : "text-text-secondary hover:text-text-primary"
                     )}
                   >
                     {isActive && (

@@ -2,7 +2,6 @@
 
 import { useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { useReducedMotion } from "@/lib/hooks";
 
 interface MagneticProps {
   children: React.ReactNode;
@@ -13,10 +12,9 @@ interface MagneticProps {
 export function Magnetic({ children, strength = 0.2, className = "inline-block" }: MagneticProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [position, setPosition] = useState({ x: 0, y: 0 });
-  const shouldReduceMotion = useReducedMotion();
 
   const handleMouse = (e: React.MouseEvent) => {
-    if (!ref.current || shouldReduceMotion) return;
+    if (!ref.current) return;
     const { clientX, clientY } = e;
     const { height, width, left, top } = ref.current.getBoundingClientRect();
     const centerX = left + width / 2;
@@ -31,10 +29,6 @@ export function Magnetic({ children, strength = 0.2, className = "inline-block" 
   const reset = () => {
     setPosition({ x: 0, y: 0 });
   };
-
-  if (shouldReduceMotion) {
-    return <div className={className}>{children}</div>;
-  }
 
   return (
     <motion.div

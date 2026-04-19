@@ -23,6 +23,22 @@
   --font-clash: var(--font-clash), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
+/* ── Light Mode Root Overrides ────────────────────────── */
+/* Moving this out of @layer for highest specificity */
+:root[data-theme="light"] {
+  --color-background: #F4F5F9;
+  --color-surface: #FFFFFF;
+  --color-surface-elevated: #ECEEF6;
+  --color-accent: #4F52D9;
+  --color-accent-muted: rgba(79, 82, 217, 0.12);
+  --color-accent-alt: #0891B2;
+  --color-text-primary: #0D0D14;
+  --color-text-secondary: #52525B;
+  --color-text-muted: #A1A1AA;
+  --color-border-default: rgba(0, 0, 0, 0.1);
+  --color-border-accent: rgba(79, 82, 217, 0.35);
+}
+
 @layer base {
   * {
     box-sizing: border-box;
@@ -39,21 +55,6 @@
     body, a, button, input, select, textarea {
       cursor: none !important;
     }
-  }
-
-  /* ── Starlight Light Mode overrides ─────────────────────── */
-  [data-theme="light"] {
-    --color-background: #F4F5F9;
-    --color-surface: #FFFFFF;
-    --color-surface-elevated: #ECEEF6;
-    --color-accent: #4F52D9;
-    --color-accent-muted: rgba(79, 82, 217, 0.12);
-    --color-accent-alt: #0891B2;
-    --color-text-primary: #0D0D14;
-    --color-text-secondary: #52525B;
-    --color-text-muted: #A1A1AA;
-    --color-border-default: rgba(0, 0, 0, 0.08);
-    --color-border-accent: rgba(79, 82, 217, 0.35);
   }
 }
 

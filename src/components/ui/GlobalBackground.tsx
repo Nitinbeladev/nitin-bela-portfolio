@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { useReducedMotion } from "@/lib/hooks";
 import { useTheme } from "@/lib/theme";
 
@@ -7,6 +8,11 @@ export function GlobalBackground() {
   const shouldReduceMotion = useReducedMotion();
   const { theme } = useTheme();
   const isLight = theme === "light";
+  
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   return (
     <>
@@ -15,7 +21,7 @@ export function GlobalBackground() {
         className="fixed inset-0 pointer-events-none z-0 transition-opacity duration-700"
         style={{
           opacity: isLight ? 0.5 : 0.6,
-          background: isLight
+          backgroundImage: isLight
             ? `radial-gradient(circle at 15% 50%, rgba(79,82,217,0.08), transparent 30%),
                radial-gradient(circle at 85% 30%, rgba(8,145,178,0.06), transparent 30%)`
             : `radial-gradient(circle at 15% 50%, rgba(99,102,241,0.15), transparent 25%),
@@ -34,7 +40,7 @@ export function GlobalBackground() {
           opacity: 0.8,
           maskImage: "radial-gradient(circle at center, black 40%, transparent 100%)",
           WebkitMaskImage: "radial-gradient(circle at center, black 40%, transparent 100%)",
-          animation: shouldReduceMotion ? "none" : "dot-pan 45s linear infinite"
+          animation: (mounted && !shouldReduceMotion) ? "dot-pan 45s linear infinite" : "none"
         } : {
           // Dark mode: drifting grid lines
           backgroundImage: `
@@ -45,7 +51,7 @@ export function GlobalBackground() {
           opacity: 1,
           maskImage: "radial-gradient(circle at center, black 40%, transparent 100%)",
           WebkitMaskImage: "radial-gradient(circle at center, black 40%, transparent 100%)",
-          animation: shouldReduceMotion ? "none" : "grid-pan 45s linear infinite"
+          animation: (mounted && !shouldReduceMotion) ? "grid-pan 45s linear infinite" : "none"
         }}
       />
       

@@ -3,10 +3,10 @@
 import { useEffect, useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import gsap from "gsap";
+import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { Magnetic } from "@/components/ui/Magnetic";
-import { HeroCanvas } from "@/components/ui/HeroCanvas";
 
 const TECH_BADGES = [
   { name: "React", delay: 0 },
@@ -170,9 +170,21 @@ export function Hero() {
               className="absolute inset-0 opacity-[0.05] z-30 pointer-events-none mix-blend-overlay" 
               style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")` }}
             />
-            
-            {/* Interactive 3D Canvas */}
-            <HeroCanvas />
+
+            {/* Actual headshot — sits behind the 3D canvas */}
+            <Image
+              src="/nitin.png"
+              alt="Nitin Bela — Web Developer Consultant"
+              fill
+              priority
+              className="object-cover object-top z-10"
+              sizes="(max-width: 1024px) 100vw, 500px"
+            />
+
+            {/* Bottom gradient: fades white photo bg into the dark card */}
+            <div className="absolute bottom-0 left-0 right-0 h-1/3 z-20 pointer-events-none"
+              style={{ background: "linear-gradient(to top, var(--color-surface-elevated) 0%, transparent 100%)" }}
+            />
           </div>
         </motion.div>
       </motion.div>
