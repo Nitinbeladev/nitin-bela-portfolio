@@ -1,6 +1,6 @@
 export const site = {
   name: "Nitin Bela",
-  email: "hello@nitinbela.com",
+  email: "connect@nitinbela.com",
   linkedin: "https://www.linkedin.com/in/nitin-bela-26b302122/",
   location: "Dehradun, India",
 };

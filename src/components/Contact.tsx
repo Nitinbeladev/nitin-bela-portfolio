@@ -15,22 +15,24 @@ export function Contact() {
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const endpoint = process.env.NEXT_PUBLIC_FORMSPREE_URL;
     const form = e.currentTarget;
-    if (!endpoint) {
-      const data = new FormData(form);
-      const body = `${data.get("message") ?? ""}\n\n${data.get("name") ?? ""}`;
-      window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(interest)}&body=${encodeURIComponent(body)}`;
-      return;
-    }
+    const data = new FormData(form);
+    // Honeypot: real people never fill this hidden field.
+    if (data.get("_honey")) return;
+    data.set("_subject", `New enquiry from nitinbela.com: ${interest}`);
+    data.set("_template", "table");
+    data.set("_captcha", "false");
+
     setStatus("sending");
     try {
-      const res = await fetch(endpoint, {
+      // FormSubmit forwards each submission to the inbox in the URL.
+      const res = await fetch(`https://formsubmit.co/ajax/${site.email}`, {
         method: "POST",
-        body: new FormData(form),
+        body: data,
         headers: { Accept: "application/json" },
       });
-      if (!res.ok) throw new Error(String(res.status));
+      const json = (await res.json().catch(() => null)) as { success?: string | boolean } | null;
+      if (!res.ok || json?.success === false || json?.success === "false") throw new Error(String(res.status));
       setStatus("sent");
       form.reset();
     } catch {
@@ -106,6 +108,7 @@ export function Contact() {
                   <input type="hidden" name="interest" value={interest} />
                 </fieldset>
 
+                <input type="text" name="_honey" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
                 <Field label="Name" name="name" autoComplete="name" />
                 <Field label="Email" name="email" type="email" autoComplete="email" />
                 <Field label="Phone (optional)" name="phone" type="tel" autoComplete="tel" required={false} />
